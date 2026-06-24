@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Car Detection App</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #f4f4f4;
+        }
+        h1 {
+            color: #333;
+        }
+        .container {
+            margin-top: 40px;
+        }
+        img {
+            margin: 10px;
+            border: 2px solid #ccc;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🚗 Car Object Detection</h1>
+
+<div class="container">
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="image" required>
+        <br><br>
+        <button type="submit">Detect</button>
+    </form>
+
+    {% if input_image %}
+    <h3>Input Image:</h3>
+    <img src="{{ url_for('static', filename=input_image) }}" width="300">
+    {% endif %}
+
+    {% if output_image %}
+        <h3>Detected Output:</h3>
+        <img src="{{ url_for('static', filename=output_image) }}" width="300">
+    {% endif %}
+</div>
+
+</body>
+</html>
